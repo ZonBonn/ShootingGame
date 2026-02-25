@@ -8,6 +8,7 @@ public enum EnemyState { Null, Idle, Walk, Hit, Death, Attack, Fly }
 public enum MonsterType{Sky, Ground}
 public class enemyAnimation_S : MonoBehaviour
 {
+    private const int BITE_DAMAGE = 10;
     // state and type monster:
     private EnemyState currentEnemyState;
     public MonsterType monsterType;
@@ -40,7 +41,7 @@ public class enemyAnimation_S : MonoBehaviour
 
     public Action<int, Sprite[]> OnFrameChange;
     public GameObject player;
-    private HealthSystem playerHealthSystem;
+    // private HealthSystem playerHealthSystem;
     
 
     private void Start()
@@ -57,7 +58,7 @@ public class enemyAnimation_S : MonoBehaviour
 
         OnFrameChange += CreateAttackPositionAndHandlerAttack;
 
-        playerHealthSystem = player.GetComponent<HealthHandler>().GetHealthSystem();
+        // playerHealthSystem = player.GetComponent<HealthHandler>().GetHealthSystem();
     }
     
     
@@ -206,7 +207,7 @@ public class enemyAnimation_S : MonoBehaviour
 
             bool inRange = UnityEngine.Vector3.Distance(enemyPosition, AttackPosition) >= UnityEngine.Vector3.Distance(enemyPosition, playerPosition);
             bool inVision;
-            float AngleVisualEnemy = Mathf.Atan2((playerPosition-enemyPosition).x, (playerPosition-enemyPosition).y) * Mathf.Rad2Deg;
+            float AngleVisualEnemy = Mathf.Atan2((playerPosition-enemyPosition).y, (playerPosition-enemyPosition).x) * Mathf.Rad2Deg;
 
             if (refSpriteRenderer.flipX == true)
             {
@@ -219,7 +220,20 @@ public class enemyAnimation_S : MonoBehaviour
 
             if (inRange == true && inVision == true)
             {
-                playerHealthSystem.Damage(20);
+                RaycastHit2D raycastHit2D = Physics2D.Raycast(enemyPosition, AttackDir, UnityEngine.Vector3.Distance(enemyPosition, AttackPosition));
+                if(raycastHit2D.collider != null)
+                {
+                    GameObject GOHited = raycastHit2D.collider.gameObject;
+                    if (GOHited.CompareTag("Player"))
+                    {
+                        IDamageable damageable = GOHited.GetComponent<IDamageable>();
+                        if(damageable != null)
+                        {
+                            damageable.Damageable(BITE_DAMAGE);
+                        }
+                    }
+                }
+                // playerHealthSystem.Damage(20);
             }
             // Debug.Log("inRange=" + inRange + " inVision=" + inVision);
         }

@@ -30,7 +30,7 @@ public class BlockSaveLoadManager : MonoBehaviour
         {
             File.Copy(sourcePath, persistentPath); // thì copy file từ 
         }
-
+        Debug.Log("persistentPath:" + persistentPath + " sourcePath:" + sourcePath);
     }
 
     private void Start()

@@ -36,8 +36,8 @@ public class EnemyShoot : MonoBehaviour
     private void enemyFire()
     {
         GameObject cloneEnemyBullet = Instantiate(enemyBulletGameObject, gameObject.transform.position, Quaternion.identity);
-        enemyBullet enemyBullet_S = cloneEnemyBullet.GetComponent<enemyBullet>();
-        enemyBullet_S.playerHealthHandler = player.GetComponent<HealthHandler>();
+        // enemyBullet enemyBullet_S = cloneEnemyBullet.GetComponent<enemyBullet>();
+        // enemyBullet_S.playerHealthHandler = player.GetComponent<HealthHandler>();
         
         rb2d = cloneEnemyBullet.GetComponent<Rigidbody2D>();
         Vector3 direcMove = (player.transform.position - this.transform.position- new Vector3(0, 0.5f, 0)).normalized;

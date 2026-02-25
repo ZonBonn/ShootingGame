@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HealthHandler : MonoBehaviour
+public class HealthHandler : MonoBehaviour, IDamageable
 {
     [SerializeField] public Transform pfHealthBar;
     private HealthBar healthBar;
@@ -33,5 +33,11 @@ public class HealthHandler : MonoBehaviour
     public HealthSystem GetHealthSystem()
     {
         return healthSystem;
+    }
+
+    // ================== INTERFACE ===================
+    public void Damageable(int damageAmount)
+    {
+        healthSystem.Damage(damageAmount);
     }
 }
