@@ -31,6 +31,11 @@ public class EnemySpawner : MonoBehaviour
     public float coolDownSpawnEnemy1 = 0;
     public float coolDownSpawnEnemy2 = 0;
 
+    private void Awake()
+    {
+        Enemy1CurrentAmount = 0; Enemy2CurrentAmount = 0; Enemy3CurrentAmount = 0; Enemy4CurrentAmount = 0;
+    }
+
     private void Start()
     {
         actionTimer_S = gameObject.GetComponent<actionTimer_S>();

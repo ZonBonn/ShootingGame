@@ -220,7 +220,9 @@ public class enemyAnimation_S : MonoBehaviour
 
             if (inRange == true && inVision == true)
             {
+                Debug.Log("Bên trong if (inRange == true && inVision == true) rồi");
                 RaycastHit2D raycastHit2D = Physics2D.Raycast(enemyPosition, AttackDir, UnityEngine.Vector3.Distance(enemyPosition, AttackPosition));
+                Debug.DrawLine(enemyPosition, AttackPosition, Color.black);
                 if(raycastHit2D.collider != null)
                 {
                     GameObject GOHited = raycastHit2D.collider.gameObject;
@@ -229,6 +231,7 @@ public class enemyAnimation_S : MonoBehaviour
                         IDamageable damageable = GOHited.GetComponent<IDamageable>();
                         if(damageable != null)
                         {
+                            Debug.Log("Bited Player:" + BITE_DAMAGE);
                             damageable.Damageable(BITE_DAMAGE);
                         }
                     }
