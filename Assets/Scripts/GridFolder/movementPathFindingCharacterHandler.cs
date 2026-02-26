@@ -127,7 +127,7 @@ public class movementPathFindingCharacterHandler : MonoBehaviour
 
     private Vector3 surroundingPlayerPos(Vector3 currentPosition) // hiểu hàm này hoạt động
     {
-        Vector3 playerPosition = findPlayer.gameObject.transform.position;
+        Vector3 playerPosition = PlayerRealPosition.Instance.GetPlayerRealPosition();
 
         int maxAttempts = 10; // số lần thử random
         float minDistance = 6f;

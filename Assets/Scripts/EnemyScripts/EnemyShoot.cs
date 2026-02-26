@@ -40,8 +40,9 @@ public class EnemyShoot : MonoBehaviour
         // enemyBullet_S.playerHealthHandler = player.GetComponent<HealthHandler>();
         
         rb2d = cloneEnemyBullet.GetComponent<Rigidbody2D>();
-        Vector3 direcMove = (player.transform.position - this.transform.position- new Vector3(0, 0.5f, 0)).normalized;
-        rb2d.linearVelocity = bulletSpeed * direcMove;
+        // Vector3 direcMove = (player.transform.position - this.transform.position- new Vector3(0, 0.5f, 0)).normalized;
+        Vector3 direcMoveNew = (PlayerRealPosition.Instance.GetPlayerRealPosition() - this.transform.position).normalized;
+        rb2d.linearVelocity = bulletSpeed * direcMoveNew;
 
         Destroy(cloneEnemyBullet, 5);
     }

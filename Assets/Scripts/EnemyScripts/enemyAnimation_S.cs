@@ -197,7 +197,7 @@ public class enemyAnimation_S : MonoBehaviour
     {
         if(IdxBody == 11 && currentSprite == spriteArrAttack)
         {
-            UnityEngine.Vector3 playerPosition = player.transform.position;
+            UnityEngine.Vector3 playerPosition = PlayerRealPosition.Instance.GetPlayerRealPosition();
             UnityEngine.Vector3 enemyPosition = gameObject.transform.position;
 
             UnityEngine.Vector3 AttackDir = (playerPosition - enemyPosition).normalized;
@@ -211,18 +211,19 @@ public class enemyAnimation_S : MonoBehaviour
 
             if (refSpriteRenderer.flipX == true)
             {
-                inVision = -70 <= AngleVisualEnemy && AngleVisualEnemy <= 70;
+                inVision = -80 <= AngleVisualEnemy && AngleVisualEnemy <= 80;
             }
             else // flipX == false
             {
-                inVision = -110 <= AngleVisualEnemy && AngleVisualEnemy <= 110;
+                inVision = -100 <= AngleVisualEnemy && AngleVisualEnemy <= 100;
             }
+            Debug.Log("inRange" + inRange + " inVision" + inVision);
 
             if (inRange == true && inVision == true)
             {
                 Debug.Log("Bên trong if (inRange == true && inVision == true) rồi");
                 RaycastHit2D raycastHit2D = Physics2D.Raycast(enemyPosition, AttackDir, UnityEngine.Vector3.Distance(enemyPosition, AttackPosition));
-                Debug.DrawLine(enemyPosition, AttackPosition, Color.black);
+                Debug.DrawLine(enemyPosition, AttackPosition, Color.red, 5f);
                 if(raycastHit2D.collider != null)
                 {
                     GameObject GOHited = raycastHit2D.collider.gameObject;

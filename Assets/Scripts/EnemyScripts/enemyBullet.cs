@@ -19,7 +19,7 @@ public class enemyBullet : MonoBehaviour
             IDamageable damageable = Col.GetComponent<IDamageable>();
             if(damageable != null)
             {
-                damageable.Damageable(BULLET_DAMAGE);
+                // damageable.Damageable(BULLET_DAMAGE);
             }
             Destroy(gameObject);
         }

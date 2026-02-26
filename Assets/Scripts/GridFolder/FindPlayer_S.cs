@@ -27,7 +27,7 @@ public class FindPlayer_S : MonoBehaviour
             {
                 if (enemyFindPathToPlayer[idx] != null)
                 {
-                    enemyFindPathToPlayer[idx].setTargetPosition(getPlayerPosition(), out List<PathNode_S> pathOnNode);
+                    enemyFindPathToPlayer[idx].setTargetPosition(PlayerRealPosition.Instance.GetPlayerRealPosition(), out List<PathNode_S> pathOnNode);
                 }
                 else
                 {
