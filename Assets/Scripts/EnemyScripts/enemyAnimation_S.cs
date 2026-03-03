@@ -42,6 +42,8 @@ public class enemyAnimation_S : MonoBehaviour
     public Action<int, Sprite[]> OnFrameChange;
     public GameObject player;
     // private HealthSystem playerHealthSystem;
+
+    [SerializeField] LayerMask playerLayerMask;
     
 
     private void Start()
@@ -199,6 +201,10 @@ public class enemyAnimation_S : MonoBehaviour
         {
             UnityEngine.Vector3 playerPosition = PlayerRealPosition.Instance.GetPlayerRealPosition();
             UnityEngine.Vector3 enemyPosition = gameObject.transform.position;
+            float enemyRealPositionYOffset = 0.4f; // trừ đi cho đúng tâm enemy
+            enemyPosition.y -= enemyRealPositionYOffset;
+
+            // Debug.Log("playerPosition" + playerPosition + "  enemyPosition" + enemyPosition);
 
             UnityEngine.Vector3 AttackDir = (playerPosition - enemyPosition).normalized;
             float AttackableDistance = 1.5f;
@@ -209,33 +215,39 @@ public class enemyAnimation_S : MonoBehaviour
             bool inVision;
             float AngleVisualEnemy = Mathf.Atan2((playerPosition-enemyPosition).y, (playerPosition-enemyPosition).x) * Mathf.Rad2Deg;
 
-            if (refSpriteRenderer.flipX == true)
+            if (refSpriteRenderer.flipX == false)
             {
-                inVision = -80 <= AngleVisualEnemy && AngleVisualEnemy <= 80;
+                inVision = -89 <= AngleVisualEnemy && AngleVisualEnemy <= 89;
             }
-            else // flipX == false
+            else // flipX == true
             {
-                inVision = -100 <= AngleVisualEnemy && AngleVisualEnemy <= 100;
+                inVision = (-180 <= AngleVisualEnemy && AngleVisualEnemy <= -90) || (90 <= AngleVisualEnemy && AngleVisualEnemy <= 180);
             }
-            Debug.Log("inRange" + inRange + " inVision" + inVision);
+            // Debug.Log("inRange" + inRange + " inVision" + inVision);
+            // Debug.Log("AngleVisualEnemy" + AngleVisualEnemy);
+            // Debug.DrawLine(enemyPosition, playerPosition, Color.green, 5f);
 
             if (inRange == true && inVision == true)
             {
-                Debug.Log("Bên trong if (inRange == true && inVision == true) rồi");
-                RaycastHit2D raycastHit2D = Physics2D.Raycast(enemyPosition, AttackDir, UnityEngine.Vector3.Distance(enemyPosition, AttackPosition));
+                // Debug.Log("Bên trong if (inRange == true && inVision == true) rồi");
+                RaycastHit2D raycastHit2D = Physics2D.Raycast(enemyPosition, AttackDir, UnityEngine.Vector3.Distance(enemyPosition, AttackPosition), playerLayerMask);
                 Debug.DrawLine(enemyPosition, AttackPosition, Color.red, 5f);
                 if(raycastHit2D.collider != null)
                 {
                     GameObject GOHited = raycastHit2D.collider.gameObject;
-                    if (GOHited.CompareTag("Player"))
+                    if (GOHited != null)
                     {
                         IDamageable damageable = GOHited.GetComponent<IDamageable>();
                         if(damageable != null)
                         {
-                            Debug.Log("Bited Player:" + BITE_DAMAGE);
+                            // Debug.Log("Bited Player:" + BITE_DAMAGE);
                             damageable.Damageable(BITE_DAMAGE);
                         }
                     }
+                }
+                else
+                {
+                    // Debug.Log("raycastHit2D.collider == null");
                 }
                 // playerHealthSystem.Damage(20);
             }

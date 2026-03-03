@@ -2212,7 +2212,7 @@ GameObject:
   m_Component:
   - component: {fileID: 538922806}
   - component: {fileID: 538922807}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Timer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5139,7 +5139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1356063735}
   - component: {fileID: 1356063736}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14287,7 +14287,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1547442612}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RifleGunSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14445,7 +14445,7 @@ GameObject:
   - component: {fileID: 1559313547}
   - component: {fileID: 1559313539}
   - component: {fileID: 1559313546}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -14708,7 +14708,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1569526842}
   - component: {fileID: 1569526843}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Character
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16970,9 +16970,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: WeaponHandGun
       objectReference: {fileID: 0}
+    - target: {fileID: 328671553343960410, guid: 32887f52ee7be8f46801f6b7c719d052, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5182444848023318243, guid: 32887f52ee7be8f46801f6b7c719d052, type: 3}
       propertyPath: m_SortingOrder
       value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5915215442823532075, guid: 32887f52ee7be8f46801f6b7c719d052, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6309658877763103507, guid: 32887f52ee7be8f46801f6b7c719d052, type: 3}
       propertyPath: m_LocalScale.x

@@ -153,6 +153,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b34aa8f1198ae47a68d04a5a0cdf7af7, type: 3}
   - {fileID: 21300000, guid: d84af100c8f3a4f798532dc8aaafa0ea, type: 3}
   player: {fileID: 0}
+  playerLayerMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!114 &9095829821778080621
 MonoBehaviour:
   m_ObjectHideFlags: 0
