@@ -225,11 +225,3 @@ public class playerAnimation_S : MonoBehaviour
         }
     }
 }
-
-
-// WRONG CODE
-    // Jump Animation (tạm thời bỏ game top down mà)
-    // public Sprite[] spriteArrJUMP = new Sprite[5];
-    // private int idxBodyJUMP;
-    // [SerializeField] float bodyFrameJUMP;
-    // private float m_bodyFrameJUMP;

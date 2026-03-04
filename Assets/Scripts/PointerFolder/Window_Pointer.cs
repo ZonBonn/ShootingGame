@@ -18,7 +18,6 @@ public class Window_Pointer : MonoBehaviour
 
     void Update()
     {
-        // Debug.Log(pointerList.Count);
         foreach (Pointer eachPointer in pointerList)
         {
             eachPointer.Update();
@@ -27,7 +26,7 @@ public class Window_Pointer : MonoBehaviour
 
     public Pointer createNewPointer(Vector3 targetPosition, Color crossColor, Color arrowColor, Sprite customCrossSprite = null, Sprite customArrowSprite = null, Sprite itemSprite = null)
     {
-        GameObject newPointerGameObject = Instantiate(this.gameObject.transform.Find("Template_Pointer").gameObject);
+        GameObject newPointerGameObject = Instantiate(this.gameObject.transform.Find("Template_Pointer").gameObject); // sinh từ cái mẫu có sẵn (đang bị ẩn)
         newPointerGameObject.transform.SetParent(this.gameObject.transform, false);
         newPointerGameObject.SetActive(true);
 
@@ -62,7 +61,7 @@ public class Window_Pointer : MonoBehaviour
             
     }
 
-    public class Pointer
+    public class Pointer // tạo riêng ra class để sử dụng với nhiều pointer chỉ nhiều đồ 
     {
         private bool isDestroy = false;
 
@@ -113,7 +112,7 @@ public class Window_Pointer : MonoBehaviour
 
             float border = 100f;
 
-            Vector3 targetScreenPosition = uiCamera.WorldToScreenPoint(targetPosition);
+            Vector3 targetScreenPosition = uiCamera.WorldToScreenPoint(targetPosition); // chuyển giá trị thế giới của target -> giá trị screen 
             bool isOffScreen = targetScreenPosition.x <= border || targetScreenPosition.x >= Screen.width - border || targetScreenPosition.y <= border
             || targetScreenPosition.y >= Screen.height - border;
 
@@ -131,10 +130,11 @@ public class Window_Pointer : MonoBehaviour
 
                 Vector3 cappedTargetScreenPosition = targetScreenPosition;
 
+                // giới hạn vị trí trỏ không cho ra ngoài màn hình
                 cappedTargetScreenPosition.x = Mathf.Clamp(cappedTargetScreenPosition.x, border, Screen.width - border);
                 cappedTargetScreenPosition.y = Mathf.Clamp(cappedTargetScreenPosition.y, border, Screen.height - border);
 
-                Vector3 cappedTargetWorldPointPosition = uiCamera.ScreenToWorldPoint(cappedTargetScreenPosition);
+                Vector3 cappedTargetWorldPointPosition = uiCamera.ScreenToWorldPoint(cappedTargetScreenPosition); // sử dụng gán vị trí thật cho UI object
 
                 rectPointerTransform.transform.position = cappedTargetWorldPointPosition;
                 rectPointerTransform.localPosition = new Vector3(rectPointerTransform.localPosition.x, rectPointerTransform.localPosition.y, 0f);
@@ -157,7 +157,7 @@ public class Window_Pointer : MonoBehaviour
             }
         }
 
-        private void RotatePointerTowardsTargetPosition()
+        private void RotatePointerTowardsTargetPosition() // mũi tên luôn hướng về hướng trỏ về
         {
             Vector3 ToPosition = targetPosition;
             Vector3 FromPosition = uiCamera.transform.position;
@@ -166,11 +166,11 @@ public class Window_Pointer : MonoBehaviour
             rectPointerTransform.localEulerAngles = new Vector3(0f, 0f, angle);
         }
 
-        private float GetAngleFromVector(Vector3 directVector)
+        private float GetAngleFromVector(Vector3 directVector) // hàm trả về một số với một vector hướng
         {
             directVector = directVector.normalized;
             float angle = Mathf.Atan2(directVector.y, directVector.x) * Mathf.Rad2Deg;
-            if (angle < 0)
+            if (angle < 0) // giá trị của hàm Atan2 có thể trả về giá trị -, + 360 để lấy giá trị dương (tương tự Abs)
                 angle += 360;
             return angle;
         }

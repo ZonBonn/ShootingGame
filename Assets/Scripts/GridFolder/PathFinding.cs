@@ -248,7 +248,6 @@ public class PathFinding
     public void setReBlockNode()
     {
         Vector3 mouseWorldPosition = UtilsClass.getMouseWorldPosition();
-        // Grid_S<PathNode_S> tmpGrid = grid; // cần gì thằng này, ? lôi thẳng grid ra cũng được mà 
         grid.worldPosToIJPos(mouseWorldPosition, out int i, out int j);
         PathNode_S PathNode = grid.GetNodeType(i, j);
         if (grid.GetDebugArr(i, j) == "X")
@@ -274,7 +273,7 @@ public class PathFinding
 
     public void removeNodeFromeCloseList(PathNode_S PathNode)
     {
-        if (closeHashSet != null && closeHashSet.Contains(PathNode)) // maybe get error NullReference ??? 
+        if (closeHashSet != null && closeHashSet.Contains(PathNode))
         {
             closeHashSet.Remove(PathNode);
         }

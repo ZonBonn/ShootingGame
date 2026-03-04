@@ -23,7 +23,7 @@ public class ItemsSpawner : MonoBehaviour
     public PlayerPointer playerPointer;
     public Sprite arrowSprite;
 
-    // nơi lưu trữ dữ liệu cho số lượng tim và súng các thứ vv muốn thay đổi thì thay đổi từ cái này OK MAI TIẾP
+    // nơi lưu trữ dữ liệu cho số lượng tim và súng các thứ vv muốn thay đổi thì thay đổi từ cái này
     private MyCustomEventRifleGunArgs myCustomEventRifleGunArgs = new MyCustomEventRifleGunArgs();
     private MyCustomEventHeartArgs myCustomEventHeartArg = new MyCustomEventHeartArgs();
 
@@ -46,7 +46,7 @@ public class ItemsSpawner : MonoBehaviour
         }
         , myCustomEventRifleGunArgs);
 
-        timerGeneric.SetTimer(50f, false, (object sender, MyCustomEventHeartArgs myCustomEventHeartArgs) =>
+        timerGeneric.SetTimer(30f, false, (object sender, MyCustomEventHeartArgs myCustomEventHeartArgs) =>
         {
             // xử lý phần return true or false để tiếp tục chạy loop hay không
             if (myCustomEventHeartArgs.currentAmountHeart < myCustomEventHeartArg.maxAmountHeart)
@@ -66,13 +66,13 @@ public class ItemsSpawner : MonoBehaviour
     }
 
     // xử lý tùy theo mà cái EventArgs truyền vào (mỗi cái EventArgs thì lại có một cách xử lý riêng)
-    private delegate void HandlerEventArgsDelegate<T>(T myCustomEventArgs, GameObject cloneGameObject);
+    private delegate void HandlerEventArgsDelegate<T>(T myCustomEventArgs, GameObject cloneGameObject); // Delegate này cho phép truyền hành vi xử lý riêng cho từng loại item vào cùng một hàm spawn chung
     private void SpawnerItems<T>(HandlerEventArgsDelegate<T> handlerEventArgsDelegate, GameObject gameObject, T args) where T : EventArgs
     {
         GameObject cloneGameObject = Instantiate(gameObject, ItemSpawnPosition(), Quaternion.identity);
-        handlerEventArgsDelegate.Invoke(args, cloneGameObject);
+        handlerEventArgsDelegate.Invoke(args, cloneGameObject); // truyền hai giá trị nay cho hàm On...SpawnChanged để nó xử lý nó được đăng ký bằng cách truyền vào delegate chứ không phải đăng ký += 
 
-        cloneGameObject.transform.SetParent(SpawnerThingsContainer.transform, false); // ?????? -> spawn nhưng không vào trong này tại sao nhỉ ???
+        cloneGameObject.transform.SetParent(SpawnerThingsContainer.transform, false); 
     }
 
     // hàm spawn thì các biến trong EventArgs sẽ thay đổi hàm này xử lý việc đó
@@ -118,7 +118,7 @@ public class ItemsSpawner : MonoBehaviour
         return myCustomEventRifleGunArgs.currentAmountRifle;
     }
 
-    private Vector3 ItemSpawnPosition()
+    private Vector3 ItemSpawnPosition() // check vị trí spawn xem có hợp lệ ?
     {
         int attemp = 10;
         while (attemp > 0)
@@ -146,6 +146,7 @@ public class ItemsSpawner : MonoBehaviour
     }
 }
 
+// các dữ liệu của các item để spawn
 public class MyCustomEventRifleGunArgs : EventArgs
 {
     public bool isShouldContinue;
