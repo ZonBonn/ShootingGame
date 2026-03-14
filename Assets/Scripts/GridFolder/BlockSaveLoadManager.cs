@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
-using Unity.Android.Gradle;
 
 [System.Serializable]
 public class BlockData // wrapper vì Utility.Json thực hiện trên object/class chứ không hoạt đông trên các DS độc lập đứng một mình
